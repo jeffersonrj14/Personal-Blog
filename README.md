@@ -3,6 +3,10 @@
 Personal blog and writing space. Collection of notes, intrusive thoughts and ideas on whatever
 happen on my mind.
 
+<strong>Time spent:</strong><br />
+<img src="https://wakatime.com/badge/user/012554dc-b24b-4b6b-90bf-92214455e325/project/bed7ca7e-6525-4b4c-9a15-510694655354.svg" alt="Time spent building this project">
+
+
 ## Ideas / Work In Progress:
 
 - [x] Tag Page, single page to browse posts with specific tags
