@@ -13,8 +13,6 @@ export const changelog: ChangelogEntry[] = [
   {
     version: 'v0.1.0',
     date: '2026-11-29',
-    changes: [
-      'Removed unnecessary codes and file'
-    ]
+    changes: ['Removed unnecessary codes and file']
   }
 ]

@@ -8,6 +8,7 @@ type Metadata = {
   summary: string
   image?: string
   published?: string
+  tags?: string
 }
 
 function parseFrontmatter(fileContent: string) {
@@ -89,4 +90,50 @@ export function formatDate(date: string, includeRelative = false) {
   }
 
   return `${fullDate} (${formattedDate})`
+}
+
+// Tags
+export function slugifyTag(tag: string) {
+  return tag
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+export function getPostTags(post: { metadata: Metadata }): string[] {
+  if (!post.metadata.tags) return []
+  return post.metadata.tags
+    .replace(/^\[|\]$/g, '') // allow tags: [a, b] too
+    .split(',')
+    .map((t) => t.trim())
+    .filter(Boolean)
+}
+
+export function getPublishedPosts() {
+  return getBlogPosts()
+    .filter((post) => post.metadata.published !== 'false')
+    .sort((a, b) => (new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1))
+}
+
+// [{ slug: 'nextjs', label: 'nextjs', count: 3 }, ...]
+export function getAllTags() {
+  const map = new Map<string, { slug: string; label: string; count: number }>()
+
+  for (const post of getPublishedPosts()) {
+    for (const label of getPostTags(post)) {
+      const slug = slugifyTag(label)
+      const existing = map.get(slug)
+      if (existing) existing.count++
+      else map.set(slug, { slug, label, count: 1 })
+    }
+  }
+
+  return [...map.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+}
+
+export function getPostsByTag(tagSlug: string) {
+  return getPublishedPosts().filter((post) =>
+    getPostTags(post).some((t) => slugifyTag(t) === tagSlug)
+  )
 }

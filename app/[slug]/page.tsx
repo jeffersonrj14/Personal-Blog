@@ -3,7 +3,7 @@ import { CustomMDX } from 'app/components/mdx'
 
 import { baseUrl } from 'app/sitemap'
 import { metaData } from 'app/lib/config'
-import { formatDate, getBlogPosts } from 'app/lib/notes'
+import { formatDate, getBlogPosts, slugifyTag, getPostTags } from 'app/lib/notes'
 import { FiArrowLeft } from 'react-icons/fi'
 import CustomLink from 'app/components/ui/CustomLink'
 
@@ -88,7 +88,7 @@ export default async function Blog({ params }) {
       <CustomLink
         href='../'
         target='_self'
-        className='group mb-6 inline-flex items-center gap-2 text-sm text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100'
+        className='group mb-4 inline-flex items-center gap-2 text-sm text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100'
       >
         <FiArrowLeft />
         <span>Back</span>
@@ -104,6 +104,20 @@ export default async function Blog({ params }) {
           <p className='text-sm text-neutral-600 dark:text-neutral-400'>
             Updated: {formatDate(post.metadata.lastUpdated ?? post.metadata.publishedAt)}
           </p>
+        )}
+        {getPostTags(post).length > 0 && (
+          <div className='  '> 
+          <span className='text-xs text-neutral-600 dark:text-neutral-400 '>Tags:{" "}</span>
+            {getPostTags(post).map((tag) => (
+              <CustomLink
+                key={tag}
+                href={`/tags/${slugifyTag(tag)}`}
+                className='text-xs text-neutral-600 dark:text-neutral-400 hover:text-secondary-green dark:hover:text-primary-green'
+              >
+                #{tag}・
+              </CustomLink>
+            ))}
+          </div>
         )}
       </div>
       <article className='prose'>

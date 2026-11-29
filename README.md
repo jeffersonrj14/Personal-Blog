@@ -1,9 +1,11 @@
 # Personal Blog
 
-Personal blog and writing space. Collection of notes, intrusive thoughts and ideas on whatever happen on my mind.
+Personal blog and writing space. Collection of notes, intrusive thoughts and ideas on whatever
+happen on my mind.
 
 ## Ideas / Work In Progress:
-- [ ] Tag Page, single page to browse posts with specific tags
+
+- [x] Tag Page, single page to browse posts with specific tags
 - [ ] Search button, search posts/notes by content, tags, title
 - [ ] Reading time, estimated reading time for each posts
 - [ ] Navbar, I don't like the design of the current Navbar
@@ -16,7 +18,6 @@ Personal blog and writing space. Collection of notes, intrusive thoughts and ide
 - Tailwind CSS
 - React Icons
 - Umami Analytics (Self-hosted)
-
 
 ## Fonts
 

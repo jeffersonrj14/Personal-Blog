@@ -59,10 +59,7 @@ const cx = (...classes) => classes.filter(Boolean).join(' ')
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang='en'
-      className={cx('text-black  dark:text-white')}
-    >
+    <html lang='en' className={cx('text-black  dark:text-white')}>
       <body
         style={{ backgroundColor: 'var(--background)' }}
         className='pt-12 antialiased flex flex-col items-center justify-center mx-auto mb-12 font-noto-sans-jp transition-colors duration-200'

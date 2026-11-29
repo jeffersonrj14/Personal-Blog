@@ -1,7 +1,6 @@
 import { metaData, footerData } from 'app/lib/config'
 import CustomLink from '../ui/CustomLink'
-import CustomLinkNoFollow from '../ui/CustomLinkNofollow';
-
+import CustomLinkNoFollow from '../ui/CustomLinkNofollow'
 
 function ArrowIcon() {
   return (
@@ -22,7 +21,10 @@ export default function Footer() {
           const Link = nofollow ? CustomLinkNoFollow : CustomLink
           return (
             <li key={href}>
-              <Link className='flex items-center transition-all hover:text-secondary-green dark:hover:text-primary-green' href={href}>
+              <Link
+                className='flex items-center transition-all hover:text-secondary-green dark:hover:text-primary-green'
+                href={href}
+              >
                 <ArrowIcon />
                 <p className='ml-2 h-7 inline-flex'>{label}</p>
               </Link>
