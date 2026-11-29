@@ -1,0 +1,79 @@
+---
+title: 'I Turned My Unused Laptop to an AI Workspace'
+publishedAt: '2026-11-19'
+# lastUpdated: '2026-11-15'
+summary: 'A little update, what i have been up to'
+tags: 'Journal'
+published: 'true'
+---
+
+Been thinking about what should i do with my old laptop.
+
+It has a decent hardware: **RAM 24GB** and **GTX 1650 Ti**.
+
+Back in 2024, I already considered switching OS to Ubuntu, but I stopped...
+
+<span className='bold-text-color'>Why?</span>
+
+Because I'm not familiar with Linux stuff. Terminals, commands, package manager, permission, etc.
+
+I wasn't sure where to start and eventually... I forget about it
+
+---
+
+## Why Now?
+
+It all started when I rent a $5 VPS on OVHCloud.
+
+I thought to myself, <span className='bold-text-color italic'>"This should be easy"</span>
+
+Turns out... I don't even know what I'm doing, my mind completely blank and burnout in the next
+minute
+
+<span className='bold-text-color italic'>What the hell is sudo?</span>
+<br />
+<span className='bold-text-color italic'>Why do I need nano?</span>
+<br />
+<span className='bold-text-color italic'>Where is the GUI? WHY IS EVERYTHING USE TERMINAL?!?!</span>
+
+---
+
+### Welcome to nightmare... I guess
+
+I started to use AI for help. Beside asking how to get started with linux, managing vps. I also ask
+how to secure VPS
+
+And I decided to start with a small thing, self hosting gitea
+
+<blockquote className='opacity-50 text-base italic font-medium leading-relaxed'>
+  "Psst... this is where another nightmare begun"
+</blockquote>
+
+It seemed work fine at first. Until I noticed something...
+
+<span className='bold-text-color italic'>
+  How the hell stranger can access my Gitea account without authentication?
+</span>
+
+---
+
+### And another chaos happen
+
+Went down to another rabbit hole. Searching for answer with AI and also watching youtube.. and for a
+few minutes i search and search and search..
+
+Eventually found something called like this:
+
+- **/etc/gitea/conf/app.ini**
+
+I chgange the require signin to **true**
+
+---
+
+Wasn't smooth experience, but i learn something new
+
+and that's when i decided to turn my laptop into my own workspace,
+
+Not just a ubuntu system laptop. But also going to experiment with
+
+<span className='bold-text-color italic'>ollama AI qwen</span>
